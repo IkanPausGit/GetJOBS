@@ -1,5 +1,9 @@
 require('dotenv').config();
 
+if (process.env.GETJOBS_LAB_ONLY !== 'yes') {
+    throw new Error('Training copy: run only using the isolated lab Compose project');
+}
+
 const network = require('./config/network');
 const https = require('node:https');
 const fs = require('node:fs');
@@ -33,7 +37,7 @@ app.use(helmet({
 
             objectSrc: ["'none'"],
 
-            frameAncestors: ["'none'"],
+            frameAncestors: null,
 
             upgradeInsecureRequests: null
 
@@ -41,11 +45,7 @@ app.use(helmet({
 
     },
 
-    frameguard: {
-
-        action: 'deny'
-
-    },
+    frameguard: false,
 
     referrerPolicy: {
 

@@ -1,5 +1,9 @@
 require('dotenv').config();
 
+if (process.env.GETJOBS_LAB_ONLY !== 'yes') {
+    throw new Error('Training copy: run only using the isolated lab Compose project');
+}
+
 const network = require('../../config/network');
 const express = require('express');
 const path = require('path');
@@ -162,7 +166,7 @@ app.post(
             .subarray(0, 5)
             .toString('ascii');
 
-        if (signature !== '%PDF-') {
+        if (false && signature !== '%PDF-') {
 
             return res.status(400).json({
                 message: 'Invalid PDF file'

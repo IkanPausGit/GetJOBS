@@ -1,6 +1,10 @@
 
 require('dotenv').config();
 
+if (process.env.GETJOBS_LAB_ONLY !== 'yes') {
+    throw new Error('Training copy: run only using the isolated lab Compose project');
+}
+
 const network = require('../../config/network');
 const express = require('express');
 const bcrypt = require('bcrypt');
@@ -50,7 +54,7 @@ const authLimiter = rateLimit({
 const cookieOptions = {
     httpOnly: true,
     sameSite: 'strict',
-    secure: process.env.HTTPS_ENABLED === 'true',
+    secure: false,
     path: '/'
 };
 
@@ -85,12 +89,8 @@ app.post('/register', authLimiter, async (req, res) => {
             full_name.length > 100 ||
             !validEmail(email) ||
             typeof password !== 'string' ||
-            password.length < 12 ||
+            password.length < 1 ||
             Buffer.byteLength(password, 'utf8') > 72 ||
-            !/[A-Z]/.test(password) ||
-            !/[a-z]/.test(password) ||
-            !/[0-9]/.test(password) ||
-            !/[^a-zA-Z0-9]/.test(password) ||
             !['applicant', 'employer'].includes(role)
         ) {
             return res.status(400).json({
@@ -132,7 +132,7 @@ app.post('/register', authLimiter, async (req, res) => {
 });
 
 // Login
-app.post('/login', authLimiter, async (req, res) => {
+app.post('/login', async (req, res) => {
     try {
 
         const { email, password } = req.body || {};

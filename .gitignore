@@ -1,8 +1,13 @@
 node_modules/
 .env
+.env.*
+!.env.example
+!.env.docker.example
 certs/
+*.pem
+*.key
 data/
-config/mysql-public-key.pem
+uploads/
 *.log
-# Docker environment credentials
-.env.docker
+*.zip
+evidence-*.json

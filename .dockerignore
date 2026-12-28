@@ -1,34 +1,12 @@
-# Installed dependencies
-node_modules/
-
-# Git files
 .git/
-.gitignore
-
-# Environment variables
+node_modules/
 .env
 .env.*
-
-# Private certificates and keys
 certs/
 **/*.pem
 **/*.key
-
-# Private uploaded documents
 data/
 uploads/
-
-# Logs
 *.log
-npm-debug.log*
-
-# Editor configuration
-.vscode/
-
-# Documentation
-README.md
-requirements.txt
-
-# Backup files
 *.zip
-*.bak
+evidence-*.json
