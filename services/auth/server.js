@@ -41,7 +41,7 @@ app.use((req, res, next) => {
     next();
 });
 
-// Limit repeated login and registration attempts
+// Limit repeated registration attempts
 const authLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 10,
@@ -89,7 +89,7 @@ app.post('/register', authLimiter, async (req, res) => {
             full_name.length > 100 ||
             !validEmail(email) ||
             typeof password !== 'string' ||
-            password.length < 1 ||
+            password.length < 12 ||
             Buffer.byteLength(password, 'utf8') > 72 ||
             !['applicant', 'employer'].includes(role)
         ) {

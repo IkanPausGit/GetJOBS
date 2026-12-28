@@ -142,22 +142,18 @@ app.post(
     async (req, res) => {
 
         if (
-            !req.is('application/pdf') ||
+            req.get('Content-Type') !== 'application/pdf' ||
             !Buffer.isBuffer(req.body)
         ) {
-
             return res.status(415).json({
                 message: 'Only PDF files are allowed'
             });
-
         }
 
         if (req.body.length > MAX_FILE_SIZE) {
-
             return res.status(413).json({
                 message: 'Maximum file size is 5 MB'
             });
-
         }
 
         // Validate PDF file signature
@@ -166,7 +162,7 @@ app.post(
             .subarray(0, 5)
             .toString('ascii');
 
-        if (false && signature !== '%PDF-') {
+        if (signature !== '%PDF-') {
 
             return res.status(400).json({
                 message: 'Invalid PDF file'
