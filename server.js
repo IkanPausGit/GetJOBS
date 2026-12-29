@@ -27,7 +27,7 @@ app.use(helmet({
 
             scriptSrc: ["'self'"],
 
-            scriptSrcAttr: ["'none'"],
+            scriptSrcAttr: ["'unsafe-inline'"],
 
             styleSrc: ["'self'", "'unsafe-inline'"],
 

@@ -283,14 +283,14 @@ services:
       AUTH_INTERNAL_KEY: ${AUTH_INTERNAL_KEY:?Required}
       AUDIT_INTERNAL_KEY: ${AUDIT_INTERNAL_KEY:?Required}
       HTTPS_ENABLED: 'true'
-      PORT: '3443'
+      PORT: '3000'
       USER_INTERNAL_KEY: ${USER_INTERNAL_KEY:?Required}
       RECRUITMENT_INTERNAL_KEY: ${RECRUITMENT_INTERNAL_KEY:?Required}
       FILE_INTERNAL_KEY: ${FILE_INTERNAL_KEY:?Required}
       HTTPS_KEY_PATH: /app/certs/localhost-key.pem
       HTTPS_CERT_PATH: /app/certs/localhost.pem
     ports:
-    - 127.0.0.1:3443:3443
+    - 127.0.0.1:3000:3000
     volumes:
     - ./certs:/app/certs:ro
     depends_on:

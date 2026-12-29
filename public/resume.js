@@ -108,13 +108,6 @@ resumeForm.addEventListener('submit', async (event) => {
 
     }
 
-    if (!file.name.toLowerCase().endsWith('.pdf')) {
-
-        showResumeMessage('Only PDF files are allowed');
-
-        return;
-
-    }
 
     if (file.size > 5 * 1024 * 1024) {
 

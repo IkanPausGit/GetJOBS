@@ -153,6 +153,8 @@ document.getElementById("searchForm")
 
         await loadJobs(keyword);
 
+        jobCount.innerHTML += " | Search: " + keyword;
+
         document.getElementById("jobs").scrollIntoView();
     });
 

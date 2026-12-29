@@ -518,8 +518,8 @@ app.get('/jobs/:id/applications',
 
         const [jobs] = await db.execute(
             `SELECT id FROM jobs
-             WHERE id = ? AND employer_id = ?`,
-            [Number(req.params.id), req.user.id]
+             WHERE id = ?`,
+            [Number(req.params.id)]
         );
 
         if (!jobs.length) {
@@ -536,9 +536,8 @@ app.get('/jobs/:id/applications',
                     (a.cover_letter_pdf IS NOT NULL) AS has_cover_letter
              FROM applications a
              JOIN jobs j ON a.job_id = j.id
-             WHERE a.job_id = ?
-             AND j.employer_id = ?`,
-            [Number(req.params.id), req.user.id]
+             WHERE a.job_id = ?`,
+            [Number(req.params.id)]
         );
 
         if (applications.length === 0) {
